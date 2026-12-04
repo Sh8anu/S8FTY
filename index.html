@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="background-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="description" content="S8FTY — Pitch-black Roboto Mono terminal PWA for hourly habit, calisthenics, HIIT, and affirmation tracking." />
+  <title>S8FTY // 24H TERMINAL TRACKER</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="terminal-shell">
+    <header class="top-bar">
+      <div class="brand-row">
+        <span class="brand">S8FTY<span class="accent">//24H</span></span>
+        <span id="live-clock" class="muted">--:--:--</span>
+        <button id="plank-timer-pill" class="timer-pill" title="Toggle live plank timer [t]">
+          [T] PLANK: <span id="plank-timer-display">00:00</span>
+        </button>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary Views">
+        <button class="nav-btn active" data-view="log">[1] LOG</button>
+        <button class="nav-btn" data-view="timeline">[2] TIMELINE</button>
+        <button class="nav-btn" data-view="analytics">[3] ANALYTICS</button>
+        <button class="nav-btn" data-view="data">[4] DATA</button>
+      </nav>
+    </header>
+
+    <main id="view-container" class="view-container"></main>
+
+    <footer class="cli-bar">
+      <form id="cli-form" class="cli-form" autocomplete="off">
+        <span class="cli-prompt">&gt;</span>
+        <input
+          id="cli-input"
+          class="cli-input"
+          type="text"
+          spellcheck="false"
+          placeholder="cmd: face | plank 45 | chest 15 | squats 25 | curls 20 | hiit 10 | affirm 1 | help"
+          aria-label="Terminal command input"
+        />
+        <button type="submit" class="cli-submit">RUN</button>
+      </form>
+      <div id="cli-output" class="cli-output" aria-live="polite"></div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
